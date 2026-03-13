@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>macOS Liquid Glass Effect</title>
+  <meta name="description"
+    content="A beautiful macOS-inspired liquid glass UI with music player, photo slideshows, and dynamic backgrounds." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <!-- MENU -->
+    <div class="glass menu">
+      <div class="blur"></div>
+      <div class="tint"></div>
+
+      <div class="text">
+        <div>New file</a></div>
+        <div>Open file</div>
+        <div>Settings</div>
+        <div>Repository</div>
+      </div>
+    </div>
+
+    <!-- LANDSCAPE SLIDESHOW -->
+    <div class="glass wide-photo">
+      <div class="blur"></div>
+      <div class="tint"></div>
+
+      <div class="wide-inner">
+        <div class="wide-slide" id="landscapeSlide"></div>
+      </div>
+
+      <div class="text wide-info">
+        <div class="wide-title">Moments 🌙</div>
+        <div class="wide-sub">Soft memories</div>
+      </div>
+    </div>
+
+    <!-- MUSIC PLAYER -->
+    <div class="glass player">
+      <div class="blur"></div>
+      <div class="tint"></div>
+
+      <!-- Thumbnail -->
+      <div class="cover" id="musicThumbnail"></div>
+
+      <div class="text song-body">
+        <div class="song-info">
+          <div class="song-title" id="trackTitle">Saath</div>
+          <div class="song-artist" id="trackArtist">FAADU: A LOVE STORY</div>
+        </div>
+
+        <div class="controls">
+          <button class="skip-btn" id="prevBtn">⏮</button>
+          <button class="play" id="playBtn">▶</button>
+          <button class="skip-btn" id="nextBtn">⏭</button>
+        </div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar" id="progressBar"></div>
+      </div>
+
+      <audio id="audio"></audio>
+    </div>
+
+    <!-- BUTTON -->
+    <div class="glass button" id="nextImageBtn">
+      <div class="blur"></div>
+      <div class="tint"></div>
+
+      <div class="text">
+        <svg viewBox="0 0 186 39" fill="white">
+          <text x="0" y="30" font-size="28" fill="white">Next Image ></text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- PORTRAIT SLIDESHOW -->
+    <div class="glass tall-photo">
+      <div class="blur"></div>
+      <div class="tint"></div>
+
+      <div class="tall-inner">
+        <div class="tall-slide" id="portraitSlide"></div>
+      </div>
+
+      <div class="text tall-info">
+        <div class="tall-title">Dear</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DOCK -->
+  <div class="glass dock">
+    <div class="blur"></div>
+    <div class="tint"></div>
+
+    <div class="text icons">
+      <img src="/assets/Icons/favorite.svg" alt="Favorite" />
+      <img src="/assets/Icons/queen.svg" alt="Queen" />
+      <img src="/assets/Icons/user-man-love.svg" alt="Love" />
+      <img src="/assets/Icons/rose.svg" alt="Rose" />
+      <img src="/assets/Icons/diamond.svg" alt="Diamond" />
+      <img src="/assets/Icons/moon.svg" alt="Moon" />
+      <img src="/assets/Icons/blossom.svg" alt="Blossom" />
+    </div>
+  </div>
+
+
+
+  <!-- SVG FILTER -->
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="glass-distortion">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" />
+      <feGaussianBlur stdDeviation="2" />
+      <feDisplacementMap in="SourceGraphic" scale="80" />
+    </filter>
+  </svg>
+
+  <script src="scripts.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,498 @@
+/* ================= LIQUID GLASS CORE ================= */
+
+.glass {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+
+  box-shadow:
+    0 6px 6px rgba(0, 0, 0, 0.25),
+    0 0 20px rgba(0, 0, 0, 0.15);
+
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.6);
+}
+
+.blur {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  backdrop-filter: blur(0.4px);
+  filter: url(#glass-distortion);
+}
+
+.tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.041);
+}
+
+.text {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+  color: white;
+  font-weight: 500;
+}
+
+/* ================= PAGE ================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: url("assets/backgrounds/flowers.jpg") center / cover fixed no-repeat;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-image 0.6s ease-in-out;
+  overflow-x: hidden;
+  padding-bottom: 110px;
+  /* space for the fixed dock */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ================= WRAPPER / LAYOUT GRID ================= */
+
+.wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto;
+  gap: 24px;
+  grid-template-areas:
+    "menu       menu"
+    "landscape  portrait"
+    "music      portrait"
+    "btn        portrait";
+  align-items: start;
+}
+
+/* ================= MENU ================= */
+
+.menu {
+  grid-area: menu;
+  padding: 10px 14px;
+  border-radius: 28px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.menu:hover {
+  transform: scale(1.02);
+  padding: 20px 28px;
+}
+
+.menu .text {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.menu .text div {
+  padding: 8px 14px;
+  border-radius: 14px;
+  font-size: 16px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.menu .text div:hover {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(4px);
+  color: black;
+}
+
+/* ================= LANDSCAPE SLIDESHOW ================= */
+
+.wide-photo {
+  grid-area: landscape;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 28px;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.wide-photo:hover {
+  padding: 18px;
+  transform: scale(1.05);
+}
+
+.wide-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.wide-slide {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  border-radius: 28px;
+  z-index: 1;
+  filter: brightness(0.88);
+  transition: opacity 1.8s ease, background-image 0.8s ease;
+}
+
+.wide-info {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  z-index: 5;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wide-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wide-sub {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* ================= PORTRAIT SLIDESHOW ================= */
+
+.tall-photo {
+  grid-area: portrait;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 700px;
+  border-radius: 28px;
+  overflow: hidden;
+  padding: 16px;
+  align-self: start;
+}
+
+.tall-photo:hover {
+  padding: 18px;
+  transform: scale(1.05);
+}
+
+.tall-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.tall-slide {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  border-radius: 28px;
+  z-index: 1;
+  filter: brightness(0.85);
+  transition: opacity 1.8s ease, background-image 0.8s ease;
+}
+
+.tall-info {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  z-index: 5;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tall-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tall-sub {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* ================= MUSIC PLAYER ================= */
+
+.player {
+  grid-area: music;
+  width: 100%;
+  height: 260px;
+  padding: 16px 18px;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.player:hover {
+  padding: 18px 20px;
+  transform: scale(1.05);
+}
+
+.cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  background: center / cover no-repeat;
+  z-index: 1;
+  filter: brightness(0.7);
+  transition: background-image 0.4s ease;
+}
+
+.song-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 5;
+  flex: 1;
+}
+
+.song-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: white;
+}
+
+.song-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.song-artist {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* ================= CONTROLS ================= */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skip-btn,
+.play {
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  box-shadow:
+    inset 1px 1px 1px rgba(255, 255, 255, 0.6),
+    inset -1px -1px 1px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.skip-btn {
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+}
+
+.play {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}
+
+.skip-btn:hover,
+.play:hover {
+  transform: scale(0.9);
+}
+
+/* ================= PROGRESS ================= */
+
+.bar-wrap {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 6px;
+  transition: width 0.2s linear;
+}
+
+/* ================= BUTTON ================= */
+
+.button {
+  grid-area: btn;
+  padding: 20px 36px;
+  border-radius: 60px;
+  align-self: start;
+  justify-self: start;
+}
+
+.button:hover {
+  transform: scale(1.05);
+}
+
+.button svg {
+  width: 130px;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.6);
+}
+
+.button:hover svg {
+  transform: scale(0.92);
+}
+
+/* ================= DOCK ================= */
+
+.dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 36px;
+  align-items: center;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dock::-webkit-scrollbar {
+  display: none;
+}
+
+.dock:hover {
+  padding: 16px 24px;
+}
+
+.icons {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.icons img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.icons img:hover {
+  transform: scale(1.2) translateY(-6px);
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes moveBackground {
+  from {
+    background-position: 0% 0%;
+  }
+
+  to {
+    background-position: 0% -1500%;
+  }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 900px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "menu"
+      "landscape"
+      "music"
+      "btn"
+      "portrait";
+    max-width: 540px;
+  }
+
+  .tall-photo {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+
+  .icons {
+    gap: 20px;
+  }
+
+  .icons img {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 520px) {
+  body {
+    padding-bottom: 90px;
+  }
+
+  .wrapper {
+    padding: 16px 12px 16px;
+    gap: 16px;
+    max-width: 100%;
+  }
+
+  .menu .text div {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .player {
+    height: 220px;
+  }
+
+  .dock {
+    bottom: 12px;
+    padding: 10px 14px;
+  }
+
+  .icons {
+    gap: 14px;
+  }
+
+  .icons img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .button svg {
+    width: 110px;
+  }
+
+  .button {
+    padding: 16px 28px;
+  }
+}
