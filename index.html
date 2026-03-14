@@ -4,125 +4,408 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>macOS Liquid Glass Effect</title>
+  <title>Liquid Glass UI — Template</title>
   <meta name="description"
-    content="A beautiful macOS-inspired liquid glass UI with music player, photo slideshows, and dynamic backgrounds." />
+    content="A plug-and-play Liquid Glass CSS template. Add class=glass to any element for instant beautiful glass morphism." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- 1. Liquid Glass Core (plug-and-play) -->
+  <link rel="stylesheet" href="liquid-glass.css" />
+
+  <!-- 2. Page-Specific Layout & Styles -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-  <div class="wrapper">
 
-    <!-- MENU -->
-    <div class="glass menu">
-      <div class="blur"></div>
-      <div class="tint"></div>
-
-      <div class="text">
-        <div>New file</a></div>
-        <div>Open file</div>
-        <div>Settings</div>
-        <div>Repository</div>
-      </div>
-    </div>
-
-    <!-- LANDSCAPE SLIDESHOW -->
-    <div class="glass wide-photo">
-      <div class="blur"></div>
-      <div class="tint"></div>
-
-      <div class="wide-inner">
-        <div class="wide-slide" id="landscapeSlide"></div>
-      </div>
-
-      <div class="text wide-info">
-        <div class="wide-title">Moments 🌙</div>
-        <div class="wide-sub">Soft memories</div>
-      </div>
-    </div>
-
-    <!-- MUSIC PLAYER -->
-    <div class="glass player">
-      <div class="blur"></div>
-      <div class="tint"></div>
-
-      <!-- Thumbnail -->
-      <div class="cover" id="musicThumbnail"></div>
-
-      <div class="text song-body">
-        <div class="song-info">
-          <div class="song-title" id="trackTitle">Saath</div>
-          <div class="song-artist" id="trackArtist">FAADU: A LOVE STORY</div>
-        </div>
-
-        <div class="controls">
-          <button class="skip-btn" id="prevBtn">⏮</button>
-          <button class="play" id="playBtn">▶</button>
-          <button class="skip-btn" id="nextBtn">⏭</button>
-        </div>
-      </div>
-
-      <div class="bar-wrap">
-        <div class="bar" id="progressBar"></div>
-      </div>
-
-      <audio id="audio"></audio>
-    </div>
-
-    <!-- BUTTON -->
-    <div class="glass button" id="nextImageBtn">
-      <div class="blur"></div>
-      <div class="tint"></div>
-
-      <div class="text">
-        <svg viewBox="0 0 186 39" fill="white">
-          <text x="0" y="30" font-size="28" fill="white">Next Image ></text>
-        </svg>
-      </div>
-    </div>
-
-    <!-- PORTRAIT SLIDESHOW -->
-    <div class="glass tall-photo">
-      <div class="blur"></div>
-      <div class="tint"></div>
-
-      <div class="tall-inner">
-        <div class="tall-slide" id="portraitSlide"></div>
-      </div>
-
-      <div class="text tall-info">
-        <div class="tall-title">Dear</div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- DOCK -->
-  <div class="glass dock">
-    <div class="blur"></div>
-    <div class="tint"></div>
-
-    <div class="text icons">
-      <img src="/assets/Icons/favorite.svg" alt="Favorite" />
-      <img src="/assets/Icons/queen.svg" alt="Queen" />
-      <img src="/assets/Icons/user-man-love.svg" alt="Love" />
-      <img src="/assets/Icons/rose.svg" alt="Rose" />
-      <img src="/assets/Icons/diamond.svg" alt="Diamond" />
-      <img src="/assets/Icons/moon.svg" alt="Moon" />
-      <img src="/assets/Icons/blossom.svg" alt="Blossom" />
-    </div>
-  </div>
-
-
-
-  <!-- SVG FILTER -->
-  <svg width="0" height="0" style="position:absolute">
-    <filter id="glass-distortion">
-      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" />
-      <feGaussianBlur stdDeviation="2" />
-      <feDisplacementMap in="SourceGraphic" scale="80" />
+  <!-- ══════════════════════════════════════════════
+       REQUIRED: Hidden SVG filter (place once per page)
+       ══════════════════════════════════════════════ -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <filter id="glass-distortion" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="1" seed="2" />
+      <feGaussianBlur stdDeviation="1.5" />
+      <feDisplacementMap in="SourceGraphic" scale="12" xChannelSelector="R" yChannelSelector="G" />
     </filter>
   </svg>
+
+  <!-- ══════════════════ BACKGROUND ══════════════════ -->
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- ══════════════════ NAVBAR ════════════════════════
+       Usage: class="glass glass-pill glass-static"      -->
+  <nav class="navbar glass glass-pill glass-static glass-panel" id="navbar" aria-label="Main navigation">
+    <div class="nav-brand glass-text">
+      <span class="brand-dot"></span>
+      GlassUI
+    </div>
+
+    <div class="nav-links">
+      <a href="#components" class="nav-link glass-text">Components</a>
+      <a href="#cards" class="nav-link glass-text">Cards</a>
+      <a href="#forms" class="nav-link glass-text">Forms</a>
+      <a href="#player" class="nav-link glass-text">Player</a>
+    </div>
+
+    <a href="#hero"><button class="glass glass-pill glass-btn nav-cta" id="navCta">
+      Get Started
+    </button></a>
+  </nav>
+
+  <!-- ══════════════════ HERO ══════════════════════════ -->
+  <section class="hero" aria-labelledby="heroTitle" id="hero">
+
+    <div class="hero-badge glass glass-pill glass-clip glass-pad-sm">
+      <span class="badge-dot"></span>
+      <span class="glass-text glass-label">Plug &amp; Play CSS System</span>
+    </div>
+
+    <h1 class="hero-title" id="heroTitle">
+      Liquid Glass<br />
+      <span class="hero-accent">Everywhere</span>
+    </h1>
+
+    <p class="hero-sub glass-text">
+      One file. One class. <code class="code-pill">.glass</code> on any element —<br class="hero-br" />
+      instant stunning glass morphism.
+    </p>
+
+    <div class="hero-actions">
+      <button class="glass glass-pill glass-btn hero-btn-primary" id="heroPrimary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+        Download CSS
+      </button>
+      <button class="glass glass-pill glass-btn glass-dark hero-btn-secondary" id="heroSecondary">
+        View on GitHub
+      </button>
+    </div>
+
+    <!-- Floating code pill -->
+    <div class="glass glass-sm glass-frost glass-clip code-float glass-text" aria-hidden="true">
+      <span class="code-kw">class</span>=<span class="code-str">"glass"</span>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════ COMPONENT SHOWCASE ════════════════════ -->
+  <section class="section" id="components" aria-label="Component examples">
+    <div class="section-header">
+      <h2 class="section-title glass-text">Components</h2>
+      <p class="section-sub glass-text">Every element uses <code class="code-pill">.glass</code> — nothing else.</p>
+    </div>
+
+    <div class="component-grid">
+
+      <!-- ── Buttons ──────────────────────────────────────── -->
+      <div class="comp-group">
+        <p class="glass-label comp-label">Buttons</p>
+        <div class="comp-row">
+          <button class="glass glass-pill glass-btn" id="btn1">Default</button>
+          <button class="glass glass-pill glass-btn glass-dark" id="btn2">Dark</button>
+          <button class="glass glass-pill glass-btn glass-frost" id="btn3">Frost</button>
+          <button class="glass glass-pill glass-btn glass-glow" id="btn4">Glow</button>
+        </div>
+      </div>
+
+      <!-- ── Badges ───────────────────────────────────────── -->
+      <div class="comp-group">
+        <p class="glass-label comp-label">Badges</p>
+        <div class="comp-row">
+          <span class="glass glass-pill glass-badge glass-pad-sm" id="badge1">Live</span>
+          <span class="glass glass-pill glass-badge glass-pad-sm glass-dark" id="badge2">Beta</span>
+          <span class="glass glass-pill glass-badge glass-pad-sm glass-frost" id="badge3">New</span>
+        </div>
+      </div>
+
+      <!-- ── Notification card ─────────────────────────────── -->
+      <div class="glass glass-sm glass-panel glass-pad notif-card" id="notifCard">
+        <div class="notif-icon glass glass-circle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2.5">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </div>
+        <div>
+          <div class="glass-text notif-title">New message</div>
+          <div class="glass-label">Just now — from GlassUI team</div>
+        </div>
+        <button class="glass glass-circle glass-btn notif-close" aria-label="Dismiss" id="notifClose">✕</button>
+      </div>
+
+      <!-- ── Progress ─────────────────────────────────────── -->
+      <div class="glass glass-sm glass-panel glass-pad stat-card" id="statCard1">
+        <div class="stat-header">
+          <span class="glass-text stat-label">Downloads</span>
+          <span class="glass glass-pill glass-badge glass-glow stat-num">94%</span>
+        </div>
+        <div class="glass-progress-track" style="margin-top:12px">
+          <div class="glass-progress-fill" id="prog1" style="width:94%"></div>
+        </div>
+      </div>
+
+      <!-- ── Toggle Switch ─────────────────────────────────── -->
+      <div class="glass glass-sm glass-panel glass-pad toggle-card" id="toggleCard">
+        <span class="glass-text">Liquid glass enabled</span>
+        <label class="toggle-wrap" for="glassToggle" aria-label="Toggle glass effect">
+          <input type="checkbox" id="glassToggle" checked />
+          <span class="toggle-track glass glass-pill glass-sm">
+            <span class="toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- ── Avatar group ──────────────────────────────────── -->
+      <div class="glass glass-sm glass-panel glass-pad avatar-card" id="avatarCard">
+        <span class="glass-label">Team</span>
+        <div class="avatar-row">
+          <div class="glass glass-circle avatar" style="background:linear-gradient(135deg,#a78bfa,#7c3aed)"
+            title="User 1">M</div>
+          <div class="glass glass-circle avatar" style="background:linear-gradient(135deg,#f472b6,#db2777)"
+            title="User 2">A</div>
+          <div class="glass glass-circle avatar" style="background:linear-gradient(135deg,#34d399,#059669)"
+            title="User 3">R</div>
+            <div class="glass glass-circle avatar" style="background:linear-gradient(135deg,#b0d334,#059669)"
+            title="User 3">W</div>
+            <div class="glass glass-circle avatar" style="background:linear-gradient(135deg,#4811df,#0fa5d3)"
+            title="User 3">A</div>
+            <div class="glass glass-circle avatar" style="background:linear-gradient(135deg,#d1450d,#e40606)"
+            title="User 3">N</div>
+          <div class="glass glass-circle avatar glass-dark" title="+12 more">+12</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════ CARDS ════════════════════════════════ -->
+  <section class="section" id="cards" aria-label="Card layouts">
+    <div class="section-header">
+      <h2 class="section-title glass-text">Cards</h2>
+      <p class="section-sub glass-text">Layouts that scale to any content.</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Feature Card -->
+      <div class="glass glass-lg glass-panel glass-pad-lg feat-card" id="featCard1">
+        <div class="feat-icon glass glass-sm">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4l3 3" />
+          </svg>
+        </div>
+        <h3 class="feat-title glass-text">Zero Dependencies</h3>
+        <p class="feat-body glass-text">Pure CSS &amp; SVG filter. No libraries, no build step — just one stylesheet.
+        </p>
+        <div class="glass-divider"></div>
+        <button class="glass glass-pill glass-btn feat-link" id="featLink1">Learn more →</button>
+      </div>
+
+      <!-- Feature Card -->
+      <div class="glass glass-lg glass-panel glass-pad-lg feat-card" id="featCard2">
+        <div class="feat-icon glass glass-sm">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+        </div>
+        <h3 class="feat-title glass-text">Instant Variants</h3>
+        <p class="feat-body glass-text">Add <code class="code-pill-dark">glass-frost</code> <code
+            class="code-pill-dark">glass-dark</code> <code class="code-pill-dark">glass-glow</code> — mix freely.</p>
+        <div class="glass-divider"></div>
+        <button class="glass glass-pill glass-btn feat-link" id="featLink2">Explore →</button>
+      </div>
+
+      <!-- Wide info card -->
+      <div class="glass glass-lg glass-panel glass-pad wide-card" id="wideCard">
+        <div class="wide-card-inner">
+          <span class="glass glass-pill glass-badge glass-pad-sm glass-glow" style="align-self:start">v2.0</span>
+          <h3 class="feat-title glass-text" style="margin-top:8px">Template Ready</h3>
+          <p class="feat-body glass-text">Copy <code class="code-pill-dark">liquid-glass.css</code> into any project.
+            Link it. Done.</p>
+        </div>
+        <div class="wide-card-stats">
+          <div class="stat-item">
+            <div class="stat-big glass-text">1</div>
+            <div class="glass-label">CSS File</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-big glass-text">0</div>
+            <div class="glass-label">JS Needed</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-big glass-text">∞</div>
+            <div class="glass-label">Elements</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════ FORMS ════════════════════════════════ -->
+  <section class="section" id="forms" aria-label="Form examples">
+    <div class="section-header">
+      <h2 class="section-title glass-text">Forms</h2>
+      <p class="section-sub glass-text">Glass inputs that feel native to any background.</p>
+    </div>
+
+    <div class="forms-grid">
+
+      <!-- Sign-in card -->
+      <div class="glass glass-lg glass-panel glass-pad-lg form-card" id="formCard">
+        <h3 class="feat-title glass-text" style="margin-bottom:4px">Sign in</h3>
+        <p class="glass-label" style="margin-bottom:20px">Welcome back ✦</p>
+
+        <div class="field">
+          <label class="glass-label field-label" for="emailInput">Email</label>
+          <div class="glass glass-sm glass-pad-sm field-wrap" id="emailWrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <input type="email" id="emailInput" class="glass-input" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px">
+          <label class="glass-label field-label" for="passInput">Password</label>
+          <div class="glass glass-sm glass-pad-sm field-wrap" id="passWrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input type="password" id="passInput" class="glass-input" placeholder="••••••••" />
+          </div>
+        </div>
+
+        <div class="glass-divider" style="margin:20px 0"></div>
+
+        <button class="glass glass-pill glass-btn glass-light form-submit" id="formSubmit">
+          Sign in
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Search card -->
+      <div class="glass glass-lg glass-panel glass-pad search-card" id="searchCard">
+        <h3 class="feat-title glass-text" style="margin-bottom:16px">Search</h3>
+        <div class="glass glass-sm glass-pad-sm field-wrap" id="searchWrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="search" id="searchInput" class="glass-input" placeholder="Search anything…" />
+        </div>
+
+        <div class="search-results" style="margin-top:14px">
+          <div class="glass glass-sm glass-pad-sm search-result-item" id="sri1">
+            <span class="glass-text">Liquid Glass Buttons</span>
+            <span class="glass glass-pill glass-badge glass-pad-sm">UI</span>
+          </div>
+          <div class="glass glass-sm glass-pad-sm search-result-item" id="sri2">
+            <span class="glass-text">Glass Card Layouts</span>
+            <span class="glass glass-pill glass-badge glass-pad-sm glass-frost">Cards</span>
+          </div>
+          <div class="glass glass-sm glass-pad-sm search-result-item" id="sri3">
+            <span class="glass-text">Form Components</span>
+            <span class="glass glass-pill glass-badge glass-pad-sm glass-dark">Forms</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════ MUSIC PLAYER ══════════════════════════ -->
+  <section class="section" id="player" aria-label="Media player">
+    <div class="section-header">
+      <h2 class="section-title glass-text">Media Player</h2>
+      <p class="section-sub glass-text">A rich glass card — multiple nested <code class="code-pill">.glass</code>
+        layers.</p>
+    </div>
+
+    <div class="player-wrap">
+
+      <div class="glass glass-lg glass-panel glass-clip player-card" id="playerCard">
+        <!-- Blurred album art background -->
+        <div class="player-bg" id="playerBg"></div>
+
+        <div class="player-inner">
+          <!-- Album Art -->
+          <div class="glass glass-sm player-art" id="playerArt"></div>
+
+          <!-- Info + Controls -->
+          <div class="player-info">
+            <div>
+              <div class="player-track glass-text" id="playerTitle">Saath</div>
+              <div class="glass-label player-artist" id="playerArtist">FAADU: A Love Story</div>
+            </div>
+
+            <div class="glass-progress-track" id="playerProgressTrack" style="cursor:pointer">
+              <div class="glass-progress-fill" id="playerProgress" style="width:0%"></div>
+            </div>
+
+            <div class="player-controls">
+              <button class="glass glass-circle glass-btn glass-sm ctrl-btn" id="prevSong" aria-label="Previous">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                  <polygon points="19 20 9 12 19 4 19 20" />
+                  <line x1="5" y1="19" x2="5" y2="5" stroke="white" stroke-width="2.5" />
+                </svg>
+              </button>
+              <button class="glass glass-circle glass-btn glass-light ctrl-play" id="playSong" aria-label="Play/Pause">
+                <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="rgba(0,0,0,0.7)">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+              </button>
+              <button class="glass glass-circle glass-btn glass-sm ctrl-btn" id="nextSong" aria-label="Next">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                  <polygon points="5 4 15 12 5 20 5 4" />
+                  <line x1="19" y1="5" x2="19" y2="19" stroke="white" stroke-width="2.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Volume -->
+          <div class="player-vol">
+            <button class="glass glass-circle glass-btn glass-sm ctrl-btn vol-btn" id="volBtn" aria-label="Mute/Unmute">
+              <svg id="volIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <audio id="playerAudio"></audio>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════ DOCK ══════════════════════════════════ -->
+  <div class="glass glass-pill glass-panel glass-static glass-fixed dock" id="dock" role="toolbar" aria-label="Dock">
+    <div class="dock-icons">
+      <img src="assets/Icons/favorite.svg" alt="Favorite" class="dock-icon" />
+      <img src="assets/Icons/queen.svg" alt="Queen" class="dock-icon" />
+      <img src="assets/Icons/user-man-love.svg" alt="User" class="dock-icon" />
+      <img src="assets/Icons/rose.svg" alt="Rose" class="dock-icon" />
+      <img src="assets/Icons/diamond.svg" alt="Diamond" class="dock-icon" />
+      <img src="assets/Icons/moon.svg" alt="Moon" class="dock-icon" />
+      <img src="assets/Icons/blossom.svg" alt="Blossom" class="dock-icon" />
+    </div>
+  </div>
 
   <script src="scripts.js"></script>
 </body>
